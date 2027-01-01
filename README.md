@@ -4,7 +4,13 @@ How to make a **soft body in NVIDIA Isaac Sim 6.1**: a jelly that squashes, wobb
 
 ![Default settings against tuned settings](media/default_vs_tuned.jpg)
 
-YouTube: [@roboticswithhrithik](https://www.youtube.com/@roboticswithhrithik) · My cloth simulation tutorial: https://youtu.be/164QkVScl0c
+## Watch the full tutorial on YouTube (13:52)
+
+[![Isaac Sim soft body simulation tutorial on YouTube](media/youtube_thumbnail.jpg)](https://youtu.be/LDJKhErTY3Q)
+
+**▶ [Watch: Isaac Sim Soft Body Simulation Tutorial](https://youtu.be/LDJKhErTY3Q)**. Every step below is shown on screen: I change a value, press Play, and we look at what happens.
+
+More: [Isaac Sim cloth simulation tutorial](https://youtu.be/164QkVScl0c) · [Subscribe to @roboticswithhrithik](https://www.youtube.com/@roboticswithhrithik)
 
 ## Download
 Click **Code > Download ZIP**, or:
@@ -28,6 +34,8 @@ Keep the `scenes` folder together: every scene loads `scenes/jelly/jelly.usda`.
 Press Stop before you open the next scene. Going straight from one playing soft body scene to another crashed Isaac Sim once in my test.
 
 ## Make the soft body
+In the video: [3:16 make it a deformable body](https://youtu.be/LDJKhErTY3Q?t=196) · [4:47 hexahedral mesh](https://youtu.be/LDJKhErTY3Q?t=287) · [6:47 why it floats](https://youtu.be/LDJKhErTY3Q?t=407)
+
 1. Open `0_start.usda`. In the Stage, right click `jelly` (the root, not the mesh) > Create > Physics > Deformable > Volume.
 2. Tick **Hexahedral Simulation Mesh**, then Create. If the jelly disappears, open `jelly` in the Stage and click `simulation_mesh`.
 3. Select `jelly` > Property > **Resolution 10**.
@@ -39,6 +47,8 @@ Press Stop before you open the next scene. Going straight from one playing soft 
 **Debug view:** eye icon in the viewport > Show By Type > Physics > Deformables > All. There you can also switch between simulation mesh, collision mesh, rest shape and bind pose.
 
 ## What each setting does
+In the video: [6:04 resolution](https://youtu.be/LDJKhErTY3Q?t=364) · [8:10 Young's modulus](https://youtu.be/LDJKhErTY3Q?t=490) · [8:52 Poisson's ratio](https://youtu.be/LDJKhErTY3Q?t=532) · [10:03 solver iterations](https://youtu.be/LDJKhErTY3Q?t=603)
+
 Change one value, press Play, watch, press Stop, try the next one.
 
 | Setting | Too low | Good for this jelly | Too high |
@@ -51,6 +61,8 @@ Change one value, press Play, watch, press Stop, try the next one.
 ![Resolution 3, 10 and 40](media/resolution.jpg)
 
 ## More FPS
+In the video: [11:24 from 17 to 40 FPS](https://youtu.be/LDJKhErTY3Q?t=684)
+
 Start with `3_heavy.usda` (resolution 30, 32 iterations, 240 steps per second). Measured on a low-end GPU, yours will be different.
 
 | Step | Physics per frame | FPS on screen |
